@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vintage Scrapbook Deluxe — Playful Collage</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="left">
+          <input
+            id="albumName"
+            placeholder="Nama album..."
+            class="album-input"
+          />
+          <button id="saveAlbum" class="btn small">💾 Simpan Nama Album</button>
+        </div>
+        <div class="center title">Vintage Scrapbook Deluxe</div>
+        <div class="right">
+          <button id="exportPdf" class="btn">📄 Export PDF</button>
+          <button id="exportImg" class="btn">🖼️ Export PNG</button>
+        </div>
+      </header>
+
+      <main class="book-area">
+        <div class="book" id="book" aria-live="polite"></div>
+
+        <div class="controls-bottom">
+          <div class="uploader">
+            <label class="btn filelabel"
+              >📷 Add Photo
+              <input id="fileInput" type="file" accept="image/*" />
+            </label>
+            <input
+              id="titleInput"
+              placeholder="Judul foto"
+              class="text smalltext"
+            />
+            <input
+              id="themeInput"
+              placeholder="Tema/Tempat"
+              class="text smalltext"
+            />
+            <button id="addToPage" class="btn">Tambahkan ke Halaman</button>
+            <button id="newPage" class="btn">+ Halaman Baru</button>
+          </div>
+
+          <div class="nav">
+            <button id="prevBtn" class="navbtn">◀</button>
+            <span id="pageIndicator" class="pager"
+              >Hal. <span id="curPage">1</span> /
+              <span id="totalPage">1</span></span
+            >
+            <button id="nextBtn" class="navbtn">▶</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- floating controls -->
+      <div class="floating-controls">
+        <button id="undoBtn" title="Undo (Ctrl+Z)" class="float-btn">↶</button>
+        <button id="redoBtn" title="Redo (Ctrl+Y)" class="float-btn">↷</button>
+        <div class="layout-select float-btn" title="Pilih layout">
+          <select id="layoutSelect" class="layout-dropdown">
+            <option value="collage">Collage (Asimetris)</option>
+            <option value="grid">Grid (4)</option>
+            <option value="polaroid">Polaroid</option>
+            <option value="full">Full-photo</option>
+          </select>
+        </div>
+      </div>
+
+      <footer class="footer">
+        Halaman A5, vintage style. Double-klik foto untuk menghapus. Autosave
+        aktif.
+      </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
